@@ -88,9 +88,11 @@ Consumer repos (`www.fontlab.com`, `www.vexy.art`) must follow these rules:
 Version comes from git tags via `hatch-vcs`:
 
 ```bash
-git tag v1.2.3
-./publish.sh   # builds wheel + sdist, publishes to PyPI
+./publish.sh v1.2.3
 ```
+
+The script dispatches `release.yml` on the remote default branch. GitHub Actions
+builds from the tag and uploads through PyPI Trusted Publishing in the `pypi` environment.
 
 The `fallback-version = "0.0.0.dev0"` sentinel is only used in development
 checkouts without a tag.  It is never published; the CI build step (`uv build`)

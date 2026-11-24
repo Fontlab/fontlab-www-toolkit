@@ -65,7 +65,6 @@ schema.
 
 | Variable | Description |
 |---|---|
-| `UV_PUBLISH_TOKEN` | PyPI token (only needed in `publish.sh`, not in admin) |
 | `FONTLAB_WEB_ROOT` | Optional: override the site repo root instead of passing `--root` |
 
 ## Security notes

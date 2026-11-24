@@ -2,6 +2,10 @@
 
 All notable changes to `fontlab-www-toolkit` are documented here.
 
+## Unreleased
+
+- PyPI owner action: confirm or configure a trusted publisher for `Fontlab/fontlab-www-toolkit`, workflow `release.yml`, environment `pypi`. The release workflow has used OIDC since `78c0718`.
+
 ## v1.0.16 — 2026-11-23
 
 - `--update_stubs` now extracts with url22md engine 2 (strict trafilatura) by
@@ -19,12 +23,15 @@ All notable changes to `fontlab-www-toolkit` are documented here.
 - Enable `page-import` in `src_docs/mkdocs.yml`, move Cloudinary settings to
   `page-import.webflow.cloudinary`, and replace custom front-matter keys. An
   online pull or build populates the new cache layout for offline use.
+- Verified the released page-import dependency (`aa078d2`): `uv pip check` passed for all 58 installed packages with plugin 0.1.0.
 - Source distributions now exclude README and licence files from local dependency caches.
 
 ## v1.0.14 — 2026-09-23
 
 - Load configured `theme_assets` in final HTML after Webflow and static overlays.
   Preserve body bytes and existing asset tags; leave HTML fragments unchanged.
+
+- Verified final static-overlay HTML in `tests/test_theme.py`; PyPI lists both the v1.0.14 wheel and sdist (tag at `cabb4ec`).
 
 ## v1.0.13 — 2026-08-22
 

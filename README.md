@@ -9,9 +9,7 @@ FontLab web properties (`www.fontlab.com`, `www.vexy.art`, and the
 
 ## Install
 
-On the `fly-january` branch, run `uv sync` in this checkout. Until
-`vexy-mkdocs-page-import` is on PyPI, uv installs it from the editable path in
-`pyproject.toml`. On another machine, point that path at its local checkout.
+Run `uv sync` in this checkout to install the toolkit and its locked dependencies.
 Install the plugin in the environment that runs ProperDocs if the site uses a
 custom build command.
 
@@ -208,10 +206,13 @@ full documentation covering the four-layer build flow, Webflow stub format,
 ## Publish
 
 ```bash
-./publish.sh   # uvx hatch clean ; uvx gitnextver ; uv build ; uv publish
+./publish.sh          # next patch release
+./publish.sh v1.2.3   # explicit version
 ```
 
-Requires `UV_PUBLISH_TOKEN` (PyPI token) in the environment.
+With `gh` signed in, the script dispatches `release.yml` on the remote default
+branch. The workflow builds the tagged wheel and sdist, creates the GitHub
+release and uploads to PyPI through Trusted Publishing in the `pypi` environment.
 
 <!-- shared-theme-integration:start -->
 ## Shared FontLab theme integration
