@@ -5,10 +5,10 @@ FontLab web properties.
 
 ## Consumer sites
 
-| Site | Repo |
-|---|---|
-| `www.fontlab.com` | `github.fontlab/www.fontlab.com` |
-| `www.vexy.art` | `github.fontlab/www.vexy.art` |
+| Site                         | Repo                             |
+| ---------------------------- | -------------------------------- |
+| `www.fontlab.com`            | `github.fontlab/www.fontlab.com` |
+| `www.vexy.art`               | `github.fontlab/www.vexy.art`    |
 | `api.fontlab.com/www-admin/` | `github.fontlab/api.fontlab.com` |
 
 ## Quick start

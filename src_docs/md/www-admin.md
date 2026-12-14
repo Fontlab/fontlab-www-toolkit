@@ -2,7 +2,7 @@
 
 `api.fontlab.com/www-admin/` is a password-protected PHP admin UI that lets
 FontLab editors rebuild web properties and publish blog posts without SSH
-access.  It triggers `fontlab-www-toolkit` remotely via a shell command.
+access. It triggers `fontlab-www-toolkit` remotely via a shell command.
 
 ## Architecture
 
@@ -28,14 +28,14 @@ environment in the admin's working directory:
 fontlab-www-toolkit setup --venv /www-admin/venv --clear
 ```
 
-This is called once after deployment.  The `--clear` flag tears down and
+This is called once after deployment. The `--clear` flag tears down and
 recreates the venv, useful after a `pip install` conflict.
 
 ## Recommended admin call pattern
 
 The PHP admin should call the toolkit with `--skip_webflow` during routine
 content builds (blog posts, editorial copy) to avoid hitting the Webflow network
-on every publish.  The Webflow cache is refreshed manually or on a schedule:
+on every publish. The Webflow cache is refreshed manually or on a schedule:
 
 ```php
 // Routine build (fast, no network)
@@ -63,8 +63,8 @@ schema.
 
 ## Environment variables
 
-| Variable | Description |
-|---|---|
+| Variable           | Description                                                       |
+| ------------------ | ----------------------------------------------------------------- |
 | `FONTLAB_WEB_ROOT` | Optional: override the site repo root instead of passing `--root` |
 
 ## Security notes

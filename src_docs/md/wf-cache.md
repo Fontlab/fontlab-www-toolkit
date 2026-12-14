@@ -5,13 +5,13 @@ one raw HTML file at `wf_cache/<sha256-of-url>.html`. Stubs importing the
 same URL share an entry. An online pull or build populates this cache during
 migration. Old `wf_cache/<public-path>/index.html` files are ignored.
 
-| Command | Effect |
-|---|---|
-| `pull-webflow` | Refresh cached sources for `import-url` and `webflow-import-url` stubs. |
-| `pull-webflow --update_stubs` | Also rewrite URL stub bodies from the cached sources. |
-| `build` | The plugin fetches URL imports during rendering according to its `refresh` setting. |
-| `build --skip_webflow` | The plugin uses cached sources and keeps stub output on a miss. |
-| `clean` | Remove build output and matching published names while preserving the cache. |
+| Command                       | Effect                                                                              |
+| ----------------------------- | ----------------------------------------------------------------------------------- |
+| `pull-webflow`                | Refresh cached sources for `import-url` and `webflow-import-url` stubs.             |
+| `pull-webflow --update_stubs` | Also rewrite URL stub bodies from the cached sources.                               |
+| `build`                       | The plugin fetches URL imports during rendering according to its `refresh` setting. |
+| `build --skip_webflow`        | The plugin uses cached sources and keeps stub output on a miss.                     |
+| `clean`                       | Remove build output and matching published names while preserving the cache.        |
 
 The plugin applies Webflow processing at render time. Move Cloudinary settings
 to `page-import.webflow.cloudinary` in the site's MkDocs configuration.
@@ -41,7 +41,7 @@ static_docs/
 ### Conflict resolution
 
 When the same relative path exists in both `build_docs/` (from ProperDocs or
-Webflow) and `static_docs/`, the `static_docs/` version always wins.  This is
+Webflow) and `static_docs/`, the `static_docs/` version always wins. This is
 implemented by `overlay_directory(static_docs, build_docs)` which calls
 `shutil.copy2` unconditionally.
 

@@ -12,8 +12,8 @@ Ownership is chosen by each consumer. Preserve both global and MaterialX options
 
 ## Configuration and destinations
 
-| Configuration | Role | Destination |
-|---|---|---|
+| Configuration          | Role                   | Destination                |
+| ---------------------- | ---------------------- | -------------------------- |
 | `src_docs/mkdocs.yaml` | internal documentation | source/internal build only |
 
 ## Build and publish responsibility

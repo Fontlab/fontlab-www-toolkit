@@ -1,7 +1,7 @@
 # Webflow stub frontmatter
 
 A **Webflow stub** is any Markdown file in `src_docs/md/` that carries a
-`webflow-import-url:` key in its YAML frontmatter.  The page-import plugin fetches this URL and renders the imported HTML at the
+`webflow-import-url:` key in its YAML frontmatter. The page-import plugin fetches this URL and renders the imported HTML at the
 Markdown page’s output path.
 
 ## Required frontmatter
@@ -13,12 +13,12 @@ webflow-import-url: https://your-project.webflow.io/page-slug
 ---
 ```
 
-| Key | Required | Description |
-|---|---|---|
-| `title` | No | Page title used by ProperDocs |
-| `webflow-import-url` | Yes | Canonical Webflow preview URL to fetch and cache |
+| Key                  | Required | Description                                      |
+| -------------------- | -------- | ------------------------------------------------ |
+| `title`              | No       | Page title used by ProperDocs                    |
+| `webflow-import-url` | Yes      | Canonical Webflow preview URL to fetch and cache |
 
-The stub body (everything after the closing `---`) is a placeholder.  It is
+The stub body (everything after the closing `---`) is a placeholder. It is
 indexed by search during the static build. Visitors see imported HTML when
 available, or the rendered stub on an offline cache miss.
 
@@ -53,12 +53,12 @@ fontlab-www-toolkit pull-webflow --update_stubs
 The refresh:
 
 1. Fetches the Webflow preview URL and saves HTML to `wf_cache/`.
-2. Strips noise (`<script>`, `<style>`, `<noscript>`, Windflow metadata).
-3. Serves the cleaned HTML over a loopback HTTP server.
-4. Calls `url22md` to extract Markdown.
-5. **Preserves the stub frontmatter verbatim** and replaces only the body.
+1. Strips noise (`<script>`, `<style>`, `<noscript>`, Windflow metadata).
+1. Serves the cleaned HTML over a loopback HTTP server.
+1. Calls `url22md` to extract Markdown.
+1. **Preserves the stub frontmatter verbatim** and replaces only the body.
 
-`url22md` must be on `PATH` (or set `url22md_bin` in the JSON config).  It is
+`url22md` must be on `PATH` (or set `url22md_bin` in the JSON config). It is
 an external runtime dependency, not a packaged dependency of this library.
 
 ## URL → cache path mapping

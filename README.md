@@ -1,6 +1,5 @@
 <!-- this_file: README.md -->
 
-
 # fontlab-www-toolkit
 
 Shared **ProperDocs + MaterialX** site builder and deploy helpers used by the
@@ -25,15 +24,15 @@ python -m fontlab_www_toolkit COMMAND
 
 Commands:
 
-| Command | Effect |
-|---|---|
-| `build [--skip_webflow] [--update_stubs]` | Build with `page-import`, overlay `static_docs/`, inject theme assets and publish to `public/`. |
-| `pull-webflow [--update_stubs]` | Refresh the URL cache without building. Optionally rewrite stub bodies. |
-| `convert-old` | Regenerate OLD pages from `src_docs/old-pages.yml`. |
-| `clean` | Delete `build_docs/` and `public/`. |
-| `setup [--venv PATH] [--clear]` | Create / refresh a uv venv for the admin pipeline. |
+| Command                                            | Effect                                                                                                         |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `build [--skip_webflow] [--update_stubs]`          | Build with `page-import`, overlay `static_docs/`, inject theme assets and publish to `public/`.                |
+| `pull-webflow [--update_stubs]`                    | Refresh the URL cache without building. Optionally rewrite stub bodies.                                        |
+| `convert-old`                                      | Regenerate OLD pages from `src_docs/old-pages.yml`.                                                            |
+| `clean`                                            | Delete `build_docs/` and `public/`.                                                                            |
+| `setup [--venv PATH] [--clear]`                    | Create / refresh a uv venv for the admin pipeline.                                                             |
 | `mirror --manifest_url URL --dest DIR [--dry_run]` | Mirror a static site folder over HTTPS from its `manifest.json` (size + SHA-256 verified, atomic folder swap). |
-| `version` | Print the installed version. |
+| `version`                                          | Print the installed version.                                                                                   |
 
 All commands accept `--root PATH`; default is the current working directory.
 
@@ -103,7 +102,7 @@ The toolkit then copies `static_docs/` over the result, injects configured
    Rename `webflow_badge_hide_css` to `webflow.badge_hide_css`. The plugin
    supplies its own HTTP user agent.
 
-2. Remove `cloudinary` and `frontmatter_key` from `fontlab-www-toolkit.json`.
+1. Remove `cloudinary` and `frontmatter_key` from `fontlab-www-toolkit.json`.
    The toolkit warns about either setting. Replace any custom stub key with one
    of the plugin’s fixed keys. Choose `webflow-import-url` for Webflow
    processing, `import-url` for other remote HTML, or `copy-file` for a local
@@ -116,7 +115,7 @@ The toolkit then copies `static_docs/` over the result, injects configured
    ---
    ```
 
-3. Run `fontlab-www-toolkit pull-webflow` or an online `build` before the first
+1. Run `fontlab-www-toolkit pull-webflow` or an online `build` before the first
    offline build. The plugin reads raw source HTML from
    `wf_cache/<sha256-of-url>.html`. It ignores old
    `wf_cache/<public-path>/index.html` files. Webflow processing runs when the
@@ -144,14 +143,14 @@ As before, `--skip_webflow` also skips the optional stub rewrite.
 Set these options in `fontlab-www-toolkit.json` at the site root or pass
 `--config PATH` to `build` or `pull-webflow`.
 
-| Setting | Effect |
-|---|---|
-| `theme_assets` | Ordered list of HTTPS CSS and JavaScript URLs. Missing asset tags are added after the static overlay. |
-| `mkdocs_command` | Custom build command (string or list). Use `{config_file}` for the site configuration path. |
-| `old_pages_config` | Legacy HTML conversion mapping. Defaults to `src_docs/old-pages.yml`. |
-| `url22md_bin` | Extraction executable. Defaults to `url22md` on `PATH`. |
-| `url22md_tool` | Extraction engine. Defaults to `2` (strict trafilatura): local, with no fallback. Engines `1` and `3` fall back to Playwright (headless Chromium) and then to cloud tools. A value of `null` allows the tool's full fallback chain, including cloud tools. |
-| `url22md_timeout` | Extraction timeout in seconds. Defaults to `60`. |
+| Setting            | Effect                                                                                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme_assets`     | Ordered list of HTTPS CSS and JavaScript URLs. Missing asset tags are added after the static overlay.                                                                                                                                                      |
+| `mkdocs_command`   | Custom build command (string or list). Use `{config_file}` for the site configuration path.                                                                                                                                                                |
+| `old_pages_config` | Legacy HTML conversion mapping. Defaults to `src_docs/old-pages.yml`.                                                                                                                                                                                      |
+| `url22md_bin`      | Extraction executable. Defaults to `url22md` on `PATH`.                                                                                                                                                                                                    |
+| `url22md_tool`     | Extraction engine. Defaults to `2` (strict trafilatura): local, with no fallback. Engines `1` and `3` fall back to Playwright (headless Chromium) and then to cloud tools. A value of `null` allows the tool's full fallback chain, including cloud tools. |
+| `url22md_timeout`  | Extraction timeout in seconds. Defaults to `60`.                                                                                                                                                                                                           |
 
 Sites on the fly-january theme use these assets for imported pages:
 
@@ -215,6 +214,7 @@ branch. The workflow builds the tagged wheel and sdist, creates the GitHub
 release and uploads to PyPI through Trusted Publishing in the `pypi` environment.
 
 <!-- shared-theme-integration:start -->
+
 ## Shared FontLab theme integration
 
 This repository is part of the FontLab theme 2026 rollout: shared hybrid-site build pipeline.
@@ -222,4 +222,5 @@ This repository is part of the FontLab theme 2026 rollout: shared hybrid-site bu
 publication route, control ownership, shared visual changes and verification.
 Use the [public setup guide](https://i.fontlab.com/fltheme26/) and
 [MaterialX starter](https://i.fontlab.com/fltheme26/starter.zip) for new sites.
+
 <!-- shared-theme-integration:end -->

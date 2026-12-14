@@ -5,7 +5,14 @@ name = "fontlab-www-toolkit"
 description = "Shared ProperDocs + MaterialX site builder and deploy helpers for FontLab web properties."
 readme = "README.md"
 requires-python = ">=3.12"
-keywords = ["fontlab", "mkdocs", "materialx", "properdocs", "webflow", "static-site"]
+keywords = [
+  "fontlab",
+  "mkdocs",
+  "materialx",
+  "properdocs",
+  "webflow",
+  "static-site",
+]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
@@ -37,13 +44,13 @@ email = "support@fontlab.com"
 
 [project.urls]
 Homepage = "https://github.com/Fontlab/fontlab-www-toolkit"
-Issues   = "https://github.com/Fontlab/fontlab-www-toolkit/issues"
-Source   = "https://github.com/Fontlab/fontlab-www-toolkit"
+Issues = "https://github.com/Fontlab/fontlab-www-toolkit/issues"
+Source = "https://github.com/Fontlab/fontlab-www-toolkit"
 
 [project.scripts]
 fontlab-www-toolkit = "fontlab_www_toolkit.__main__:main"
 # Backwards-compatible alias used by per-site build wrappers.
-fontlab-build       = "fontlab_www_toolkit.__main__:main"
+fontlab-build = "fontlab_www_toolkit.__main__:main"
 
 [build-system]
 requires = ["hatch-vcs>=0.4.0", "hatchling>=1.27.0"]
@@ -96,9 +103,4 @@ disallow_untyped_defs = false
 check_untyped_defs = true
 
 [dependency-groups]
-dev = [
-  "mypy>=1.10",
-  "pytest>=9.0.3",
-  "ruff",
-  "types-beautifulsoup4>=4.12",
-]
+dev = ["mypy>=1.10", "pytest>=9.0.3", "ruff", "types-beautifulsoup4>=4.12"]
